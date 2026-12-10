@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura Slimes | Find Your Sensory Aura</title>
+    <title>Aura Slimes | Handcrafted Cloud Slimes</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Quicksand & Plus Jakarta Sans -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -20,36 +20,6 @@
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         display: ['"Quicksand"', 'sans-serif'],
-                    },
-                    colors: {
-                        aura: {
-                            lavender: '#E9D5FF',
-                            purple: '#9333EA',
-                            pink: '#FCE7F3',
-                            rose: '#F43F5E',
-                            mint: '#CCFBF1',
-                            teal: '#14B8A6',
-                            cream: '#FFFDF9',
-                            dark: '#1E1B4B'
-                        }
-                    },
-                    animation: {
-                        'float-slow': 'float 7s ease-in-out infinite',
-                        'float-medium': 'float 5s ease-in-out infinite',
-                        'float-fast': 'float 3.5s ease-in-out infinite',
-                        'blob': 'blob 8s infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-18px) rotate(4deg)' },
-                        },
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(25px, -30px) scale(1.08)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        }
                     }
                 }
             }
@@ -57,771 +27,425 @@
     </script>
 
     <style>
-        /* Custom Holographic & Pastel Gradients */
-        .holo-bg {
-            background: linear-gradient(125deg, #F3E8FF 0%, #FCE7F3 35%, #E0F2FE 70%, #CCFBF1 100%);
-        }
-        
-        .holo-button {
-            background: linear-gradient(135deg, #A855F7 0%, #EC4899 50%, #6366F1 100%);
-            background-size: 200% 200%;
-            transition: all 0.4s ease;
-        }
-        
-        .holo-button:hover {
-            background-position: right center;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.45);
-        }
-
-        /* Custom CSS Slime Jar Graphics */
+        /* Custom Slime Jar Graphic */
         .slime-jar {
             position: relative;
-            width: 130px;
-            height: 145px;
-            border-radius: 18px 18px 28px 28px;
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(6px);
-            border: 3px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 14px 28px -8px rgba(30, 27, 75, 0.12), inset 0 0 16px rgba(255, 255, 255, 0.6);
+            width: 120px;
+            height: 140px;
+            border-radius: 20px 20px 30px 30px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px -5px rgba(30, 27, 75, 0.15), inset 0 2px 6px rgba(255, 255, 255, 0.8);
             overflow: hidden;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        .product-card:hover .slime-jar {
-            transform: scale(1.06) rotate(-2deg);
-        }
-
-        .slime-lid {
+        .jar-lid {
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 24px;
-            background: linear-gradient(to right, #ffffff, #f8fafc, #e2e8f0);
-            border-bottom: 2px solid rgba(203, 213, 225, 0.7);
+            height: 22px;
+            background: linear-gradient(to right, #ffffff, #f1f5f9, #cbd5e1);
+            border-bottom: 2px solid #94a3b8;
             z-index: 20;
         }
 
-        .slime-fill {
+        .jar-fill {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
             height: 82%;
             border-radius: 12px 12px 24px 24px;
+            background-image: radial-gradient(rgba(255,255,255,0.85) 2px, transparent 2px);
+            background-size: 14px 14px;
             z-index: 10;
-            transition: height 0.4s ease;
         }
 
-        .slime-glare {
+        .jar-glare {
             position: absolute;
             top: 32px;
-            left: 12px;
+            left: 10px;
             width: 10px;
-            height: 75px;
-            background: rgba(255, 255, 255, 0.55);
+            height: 70px;
+            background: rgba(255, 255, 255, 0.75);
             border-radius: 99px;
             z-index: 30;
-            pointer-events: none;
-        }
-
-        /* Bingsu beads & Sparkle particles inside jars */
-        .bingsu-dots {
-            background-image: radial-gradient(rgba(255,255,255,0.75) 2px, transparent 2px),
-                              radial-gradient(rgba(255,255,255,0.5) 1.5px, transparent 1.5px);
-            background-size: 14px 14px;
-            background-position: 0 0, 7px 7px;
-        }
-
-        .star-glitter {
-            background-image: radial-gradient(#FFF 1.5px, transparent 1.5px),
-                              radial-gradient(#FDE047 1px, transparent 1px);
-            background-size: 22px 22px;
-            background-position: 4px 6px, 14px 15px;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFFDF9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D8B4FE;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #C084FC;
         }
     </style>
 </head>
-<body class="bg-aura-cream text-aura-dark antialiased selection:bg-purple-200 selection:text-purple-900">
+<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-teal-50 min-h-screen text-slate-800 relative overflow-x-hidden">
 
-    <!-- Sticky Header & Navigation -->
-    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-purple-100/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-400 to-teal-300 flex items-center justify-center text-white shadow-md group-hover:rotate-12 transition-transform">
+    <!-- Decorative Background Floating Glow Blobs -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/4 w-96 h-96 rounded-full bg-purple-300/40 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-1/3 right-10 w-96 h-96 rounded-full bg-pink-300/35 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-1/4 left-10 w-[30rem] h-[30rem] rounded-full bg-teal-200/40 blur-3xl"></div>
+
+    <!-- Navigation Header -->
+    <header class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <nav class="flex items-center justify-between bg-white/80 backdrop-blur-xl rounded-2xl px-6 py-4 shadow-xl border border-white/80">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-500 to-teal-400 flex items-center justify-center text-white shadow-md">
                     <i class="fa-solid fa-sparkles text-lg"></i>
                 </div>
-                <span class="font-display font-bold text-2xl bg-gradient-to-r from-purple-700 via-pink-600 to-indigo-600 bg-clip-text text-transparent">
+                <span class="font-display font-black text-2xl bg-gradient-to-r from-purple-700 via-pink-600 to-indigo-700 bg-clip-text text-transparent">
                     Aura Slimes
                 </span>
-            </a>
-
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-700">
-                <a href="#shop" class="hover:text-purple-600 transition-colors">Rainbow Slimes</a>
-                <a href="#texture-guide" class="hover:text-purple-600 transition-colors">Normal vs. Cloud</a>
-                <a href="#about" class="hover:text-purple-600 transition-colors">Our Story</a>
-                <a href="#faq" class="hover:text-purple-600 transition-colors">Slime Care FAQ</a>
-            </nav>
-
-            <!-- Right Actions: Mobile Menu Toggle -->
-            <div class="flex items-center gap-3">
-                <!-- Mobile Hamburger Button -->
-                <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2.5 rounded-2xl bg-slate-100 text-slate-700 hover:bg-purple-50">
-                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
-                </button>
             </div>
-        </div>
+            <div class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+                <a href="#catalog" class="hover:text-purple-600 transition">Cloud Slimes</a>
+                <a href="#maker" class="hover:text-purple-600 transition">Meet the Maker</a>
+                <a href="flyer.html" target="_blank" class="hover:text-purple-600 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-print text-purple-600"></i> Print Flyer
+                </a>
+            </div>
+        </nav>
 
-        <!-- Mobile Navigation Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-purple-100 px-6 py-4 space-y-3 shadow-lg">
-            <a href="#shop" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-slate-700 hover:text-purple-600">Rainbow Slimes</a>
-            <a href="#texture-guide" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-slate-700 hover:text-purple-600">Normal vs. Cloud</a>
-            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-slate-700 hover:text-purple-600">Our Story</a>
-            <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-slate-700 hover:text-purple-600">Slime Care FAQ</a>
+        <!-- Hero Section -->
+        <div class="relative z-10 max-w-4xl mx-auto text-center py-12 sm:py-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-purple-200 shadow-md text-purple-700 text-xs font-extrabold uppercase tracking-wider mb-6">
+                <i class="fa-solid fa-cloud text-pink-500 animate-pulse"></i>
+                <span>100% Unscented & Handcrafted in Small Batches!</span>
+            </div>
+
+            <!-- Meet the Maker & Contact Info Banner -->
+            <div id="maker" class="bg-white/90 backdrop-blur-2xl rounded-3xl p-6 sm:p-9 shadow-2xl border-2 border-purple-200 mb-8 text-left relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-purple-200/50 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-500 text-white flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-user-graduate text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-2xl text-slate-900">Meet the Maker</h3>
+                        <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Yuvaan Reddy • Aura Slimes</span>
+                    </div>
+                </div>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-6 font-medium">
+                    Hello! I am Yuvaan Reddy, the owner of Aura Slimes. I’m a 6th grader at Fallon Middle School who enjoys hiking, running, swimming, camping, watching F1 and of course, making slimes. As someone who loves slimes myself, I am sure that whoever buys my products will be satisfied with my product in different colors.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-purple-100 text-xs font-bold text-purple-900">
+                    <div class="flex items-center gap-2 bg-purple-50 px-4 py-2.5 rounded-xl border border-purple-100 shadow-sm">
+                        <i class="fa-solid fa-envelope text-purple-600 text-sm"></i>
+                        <a href="mailto:yuvaanreddy512@gmail.com" class="hover:underline">yuvaanreddy512@gmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-2 bg-purple-50 px-4 py-2.5 rounded-xl border border-purple-100 shadow-sm">
+                        <i class="fa-solid fa-phone text-pink-500 text-sm"></i>
+                        <a href="tel:9039482363" class="hover:underline">903-948-2363</a>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="font-display font-black text-4xl sm:text-6xl text-slate-900 tracking-tight leading-tight">
+                Stretchy 8 oz <span class="bg-gradient-to-r from-red-500 via-amber-500 to-purple-600 bg-clip-text text-transparent">Cloud Slimes</span> & Fluffy Colors
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mt-4 leading-relaxed font-medium">
+                Handcrafted in small batches! Choose from 6 vibrant 8 oz Cloud Slimes ($5 each)—all completely unscented for pure stretchy, squishy fun.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#catalog" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-500 to-indigo-600 text-white font-display font-bold text-sm shadow-xl hover:opacity-95 transition flex items-center gap-2">
+                    <span>Explore Cloud Slimes</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="flyer.html" target="_blank" class="px-8 py-3.5 rounded-2xl bg-white/95 backdrop-blur-md text-purple-900 font-display font-bold text-sm shadow-lg hover:bg-white transition border border-purple-200 flex items-center gap-2">
+                    <i class="fa-solid fa-print text-purple-600"></i>
+                    <span>Print Flyer</span>
+                </a>
+            </div>
+            
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-slate-600">
+                <div class="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-purple-100 shadow-sm">
+                    <i class="fa-solid fa-cloud text-purple-600"></i>
+                    <span>6 Cloud Colors ($5 each)</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-purple-100 shadow-sm">
+                    <i class="fa-solid fa-spray-can-sparkles text-pink-500"></i>
+                    <span>100% Unscented Formula</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-purple-100 shadow-sm">
+                    <i class="fa-solid fa-jar text-teal-600"></i>
+                    <span>Full 8 oz Airtight Jar</span>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden holo-bg pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-purple-100">
-        <!-- Floating Animated Bubble & Blob Accents -->
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-            <div class="absolute -top-12 -left-12 w-72 h-72 bg-purple-300/40 rounded-full mix-blend-multiply filter blur-2xl animate-blob"></div>
-            <div class="absolute top-20 right-10 w-80 h-80 bg-pink-300/40 rounded-full mix-blend-multiply filter blur-2xl animate-blob animation-delay-2000"></div>
-            <div class="absolute -bottom-16 left-1/3 w-80 h-80 bg-teal-200/50 rounded-full mix-blend-multiply filter blur-2xl animate-blob"></div>
-            
-            <!-- Glossy Floating Orbs -->
-            <div class="hidden sm:block absolute top-16 left-[12%] w-12 h-12 rounded-full bg-white/50 backdrop-blur-sm border border-white/80 shadow-inner animate-float-slow"></div>
-            <div class="hidden sm:block absolute bottom-20 left-[22%] w-8 h-8 rounded-full bg-pink-200/60 border border-white/80 animate-float-fast"></div>
-            <div class="hidden sm:block absolute top-28 right-[15%] w-16 h-16 rounded-full bg-purple-200/50 backdrop-blur-sm border border-white/80 animate-float-medium"></div>
-            <div class="hidden sm:block absolute bottom-16 right-[25%] w-10 h-10 rounded-full bg-teal-200/60 border border-white/80 animate-float-slow"></div>
+    <!-- Catalog Main -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+        <div class="text-center mb-10">
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">8 oz Cloud Slimes</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2">Every jar is 8 oz of ultra-fluffy, snowy cloud slime for $5.00.</p>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-purple-200/70 text-purple-800 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
-                100% Unscented &amp; Handcrafted in Small Batches!
-            </div>
-            
-            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-aura-dark tracking-tight leading-tight max-w-4xl mx-auto">
-                Stretchy 8 oz <span class="bg-gradient-to-r from-rose-500 via-amber-500 to-purple-600 bg-clip-text text-transparent">Rainbow Slimes</span> &amp; Fluffy Yellow Cloud
-            </h1>
-            
-            <p class="mt-6 text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                Handcrafted in small batches! Choose from 5 vibrant Classic Normal Slimes ($4 each) or our ultra-fluffy Yellow Cloud Slime ($5)—all completely unscented for pure stretchy, squishy fun.
-            </p>
-            
-            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#shop" class="w-full sm:w-auto px-8 py-4 rounded-full holo-button text-white font-bold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2">
-                    <span>Explore Rainbow Lineup</span>
-                    <i class="fa-solid fa-arrow-down text-sm"></i>
-                </a>
-                <a href="#texture-guide" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/85 hover:bg-white text-purple-900 font-bold text-base sm:text-lg border border-purple-200 shadow-sm transition-all flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-cloud text-amber-500"></i>
-                    <span>Compare Normal vs. Cloud</span>
-                </a>
-            </div>
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <!-- Trust Badges -->
-            <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-8 border-t border-purple-200/50 text-xs sm:text-sm font-semibold text-slate-700">
-                <div class="flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-droplet text-purple-500"></i> 5 Classic Normal Colors ($4)
+            <!-- 1. Ruby Red Cloud -->
+            <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-xl border-2 border-rose-200 flex flex-col justify-between hover:shadow-2xl transition duration-300 group relative">
+                <div class="absolute -top-3 right-6 px-3 py-1 bg-rose-500 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-md">
+                    ☁️ Cloud Slime
                 </div>
-                <div class="flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-cloud text-amber-500"></i> Special Yellow Cloud ($5)
-                </div>
-                <div class="flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-ban text-teal-500"></i> 100% Unscented Formula
-                </div>
-                <div class="flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-jar text-pink-500"></i> Full 8 oz Airtight Jars
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Shop / Product Catalog Section -->
-    <section id="shop" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-purple-600">Rainbow Lineup</span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-aura-dark mt-1">8 oz Rainbow Slimes</h2>
-            </div>
-
-            <!-- Search & Texture Filter Controls -->
-            <div class="flex flex-col sm:flex-row gap-3">
-                <select id="texture-filter" onchange="filterProducts()" aria-label="Filter by texture" class="px-4 py-2.5 rounded-2xl bg-white border border-purple-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
-                    <option value="All">✨ All Textures</option>
-                    <option value="Normal Slime">💧 Normal Slime ($4)</option>
-                    <option value="Cloud Slime">☁️ Cloud Slime ($5)</option>
-                </select>
-
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="search-input" oninput="filterProducts()" placeholder="Search color or texture..." class="w-full sm:w-60 pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400">
-                </div>
-            </div>
-        </div>
-
-        <!-- Color Category Pills -->
-        <div id="color-filters" class="flex flex-wrap items-center gap-2.5 mb-10">
-            <button onclick="setColorFilter('All')" data-color="All" class="color-pill active px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-purple-600 text-white shadow-md">
-                🌈 All Colors
-            </button>
-            <button onclick="setColorFilter('Red')" data-color="Red" class="color-pill px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-purple-100 hover:border-rose-300">
-                🔴 Red
-            </button>
-            <button onclick="setColorFilter('Orange')" data-color="Orange" class="color-pill px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-purple-100 hover:border-orange-300">
-                🟠 Orange
-            </button>
-            <button onclick="setColorFilter('Yellow')" data-color="Yellow" class="color-pill px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-purple-100 hover:border-amber-300">
-                🟡 Yellow (Cloud!)
-            </button>
-            <button onclick="setColorFilter('Green')" data-color="Green" class="color-pill px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-purple-100 hover:border-emerald-300">
-                🟢 Green
-            </button>
-            <button onclick="setColorFilter('Blue')" data-color="Blue" class="color-pill px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-purple-100 hover:border-sky-300">
-                🔵 Blue
-            </button>
-            <button onclick="setColorFilter('Purple')" data-color="Purple" class="color-pill px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-purple-100 hover:border-purple-300">
-                🟣 Purple
-            </button>
-        </div>
-
-        <!-- Product Grid -->
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            <!-- Products injected dynamically via JS -->
-        </div>
-
-        <!-- Empty Search State -->
-        <div id="no-results" class="hidden text-center py-16 bg-white rounded-3xl border border-purple-100">
-            <div class="text-4xl mb-3">🌈</div>
-            <h3 class="font-display font-bold text-xl text-aura-dark">No Slimes matched your filter</h3>
-            <p class="text-slate-500 text-sm mt-1">Try resetting your filters to see all 6 rainbow colors.</p>
-            <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-full bg-purple-100 text-purple-800 font-bold text-sm hover:bg-purple-200 transition">
-                Show All Slimes
-            </button>
-        </div>
-    </section>
-
-    <!-- Texture Comparison Guide Section (Normal Slime vs. Yellow Cloud Slime) -->
-    <section id="texture-guide" class="py-16 sm:py-24 bg-gradient-to-b from-purple-50/70 via-pink-50/50 to-aura-cream border-y border-purple-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-pink-600">Two Signature Textures</span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-aura-dark mt-1">Classic Normal vs. Yellow Cloud Slime</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">
-                    All Aura Slimes are 100% unscented so you can focus on the stretch, squish, and ASMR feel! Compare our two textures below.
-                </p>
-            </div>
-
-            <!-- Interactive Texture Selector Tabs -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8" id="guide-tabs">
-                <!-- Tabs injected by JS -->
-            </div>
-
-            <!-- Active Texture Spotlight Card -->
-            <div id="guide-display" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-purple-900/5 border border-purple-100 transition-all">
-                <!-- Content injected by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- About Us Section -->
-    <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-purple-100 shadow-lg shadow-purple-100/40 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-[2.5rem] holo-bg flex flex-col items-center justify-center p-6 border-4 border-white shadow-xl">
-                    <!-- Decorative Rainbow Layered Jar -->
-                    <div class="slime-jar scale-125 mb-2">
-                        <div class="slime-lid"></div>
-                        <div class="slime-glare"></div>
-                        <div class="slime-fill bingsu-dots" style="background: linear-gradient(180deg, #F43F5E 0%, #FB923C 22%, #FACC15 44%, #22C55E 66%, #0EA5E9 83%, #9333EA 100%);"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold tracking-wide uppercase">
+                            Red • Cloud Slime
+                        </span>
+                        <span class="font-display font-bold text-slate-500 text-sm">8 oz</span>
                     </div>
-                    <span class="mt-6 px-4 py-1.5 rounded-full bg-white/90 text-xs font-bold text-purple-800 shadow-sm">
-                        Handcrafted Small Batches 🌈
-                    </span>
-                </div>
-            </div>
-
-            <div class="lg:col-span-7 space-y-5">
-                <span class="text-xs font-bold uppercase tracking-widest text-teal-600">About Aura Slimes</span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-aura-dark leading-tight">
-                    Hand-Mixed Rainbow Slimes Made with Care!
-                </h2>
-                <p class="text-slate-600 leading-relaxed">
-                    Pick from 5 stretchy <strong>Classic Normal Slimes</strong> (Red, Orange, Green, Blue, and Purple) for <strong>$4.00 each</strong>, or try our signature fluffy <strong>Yellow Cloud Slime</strong> for <strong>$5.00</strong>!
-                </p>
-                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-100">
-                    <div>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-purple-600">$4 / $5</div>
-                        <div class="text-xs text-slate-500 font-medium">8 oz Normal &amp; Cloud</div>
+                    <div class="w-full h-56 rounded-2xl bg-rose-50 flex items-center justify-center relative overflow-hidden mb-6 border border-rose-100 shadow-inner">
+                        <div class="slime-jar">
+                            <div class="jar-lid"></div>
+                            <div class="jar-glare"></div>
+                            <div class="jar-fill" style="background-color: #F43F5E;"></div>
+                        </div>
+                        <button onclick="openModal('Ruby Red Cloud', 'Vibrant ruby-red Cloud Slime packed with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md text-rose-700 font-bold text-xs shadow-md hover:bg-white transition flex items-center gap-1.5 cursor-pointer border border-rose-200">
+                            <i class="fa-solid fa-eye"></i> Quick View
+                        </button>
                     </div>
-                    <div>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-pink-500">6 Colors</div>
-                        <div class="text-xs text-slate-500 font-medium">Full Rainbow Lineup</div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900">Ruby Red Cloud</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fluffy • Snowy • Drizzly</p>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">Vibrant ruby-red Cloud Slime packed with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="font-display font-extrabold text-2xl text-rose-600">$5.00</span>
+                    <button onclick="openModal('Ruby Red Cloud', 'Vibrant ruby-red Cloud Slime packed with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition cursor-pointer">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Sunset Orange Cloud -->
+            <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-xl border-2 border-orange-200 flex flex-col justify-between hover:shadow-2xl transition duration-300 group relative">
+                <div class="absolute -top-3 right-6 px-3 py-1 bg-orange-500 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-md">
+                    ☁️ Cloud Slime
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold tracking-wide uppercase">
+                            Orange • Cloud Slime
+                        </span>
+                        <span class="font-display font-bold text-slate-500 text-sm">8 oz</span>
                     </div>
-                    <div>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-teal-500">100%</div>
-                        <div class="text-xs text-slate-500 font-medium">Unscented Formula</div>
+                    <div class="w-full h-56 rounded-2xl bg-orange-50 flex items-center justify-center relative overflow-hidden mb-6 border border-orange-100 shadow-inner">
+                        <div class="slime-jar">
+                            <div class="jar-lid"></div>
+                            <div class="jar-glare"></div>
+                            <div class="jar-fill" style="background-color: #FB923C;"></div>
+                        </div>
+                        <button onclick="openModal('Sunset Orange Cloud', 'Bright sunset-orange Cloud Slime with ultra-soft instant snow for hypnotic drizzles and velvety squishes. 100% unscented.', '5.00')" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md text-orange-700 font-bold text-xs shadow-md hover:bg-white transition flex items-center gap-1.5 cursor-pointer border border-orange-200">
+                            <i class="fa-solid fa-eye"></i> Quick View
+                        </button>
                     </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900">Sunset Orange Cloud</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fluffy • Snowy • Drizzly</p>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">Bright sunset-orange Cloud Slime with ultra-soft instant snow for hypnotic drizzles and velvety squishes. 100% unscented.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="font-display font-extrabold text-2xl text-orange-600">$5.00</span>
+                    <button onclick="openModal('Sunset Orange Cloud', 'Bright sunset-orange Cloud Slime with ultra-soft instant snow for hypnotic drizzles and velvety squishes. 100% unscented.', '5.00')" class="px-4 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold text-xs transition cursor-pointer">
+                        View Details
+                    </button>
                 </div>
             </div>
+
+            <!-- 3. Sunshine Yellow Cloud -->
+            <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-xl border-2 border-amber-300 flex flex-col justify-between hover:shadow-2xl transition duration-300 group relative">
+                <div class="absolute -top-3 right-6 px-3 py-1 bg-amber-400 text-slate-900 font-extrabold text-xs uppercase tracking-wider rounded-full shadow-md">
+                    ☁️ Cloud Slime
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wide uppercase">
+                            Yellow • Cloud Slime
+                        </span>
+                        <span class="font-display font-bold text-slate-500 text-sm">8 oz</span>
+                    </div>
+                    <div class="w-full h-56 rounded-2xl bg-amber-50 flex items-center justify-center relative overflow-hidden mb-6 border border-amber-100 shadow-inner">
+                        <div class="slime-jar">
+                            <div class="jar-lid"></div>
+                            <div class="jar-glare"></div>
+                            <div class="jar-fill" style="background-color: #FACC15;"></div>
+                        </div>
+                        <button onclick="openModal('Sunshine Yellow Cloud', 'Bright sunshine-yellow Cloud Slime with soft instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md text-amber-800 font-bold text-xs shadow-md hover:bg-white transition flex items-center gap-1.5 cursor-pointer border border-amber-200">
+                            <i class="fa-solid fa-eye"></i> Quick View
+                        </button>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900">Sunshine Yellow Cloud</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fluffy • Snowy • Drizzly</p>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">Bright sunshine-yellow Cloud Slime with soft instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="font-display font-extrabold text-2xl text-amber-600">$5.00</span>
+                    <button onclick="openModal('Sunshine Yellow Cloud', 'Bright sunshine-yellow Cloud Slime with soft instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs transition cursor-pointer">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. Emerald Green Cloud -->
+            <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-xl border-2 border-emerald-200 flex flex-col justify-between hover:shadow-2xl transition duration-300 group relative">
+                <div class="absolute -top-3 right-6 px-3 py-1 bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-md">
+                    ☁️ Cloud Slime
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide uppercase">
+                            Green • Cloud Slime
+                        </span>
+                        <span class="font-display font-bold text-slate-500 text-sm">8 oz</span>
+                    </div>
+                    <div class="w-full h-56 rounded-2xl bg-emerald-50 flex items-center justify-center relative overflow-hidden mb-6 border border-emerald-100 shadow-inner">
+                        <div class="slime-jar">
+                            <div class="jar-lid"></div>
+                            <div class="jar-glare"></div>
+                            <div class="jar-fill" style="background-color: #34D399;"></div>
+                        </div>
+                        <button onclick="openModal('Emerald Green Cloud', 'Rich emerald-green Cloud Slime with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md text-emerald-800 font-bold text-xs shadow-md hover:bg-white transition flex items-center gap-1.5 cursor-pointer border border-emerald-200">
+                            <i class="fa-solid fa-eye"></i> Quick View
+                        </button>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900">Emerald Green Cloud</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fluffy • Snowy • Drizzly</p>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">Rich emerald-green Cloud Slime with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="font-display font-extrabold text-2xl text-emerald-600">$5.00</span>
+                    <button onclick="openModal('Emerald Green Cloud', 'Rich emerald-green Cloud Slime with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition cursor-pointer">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. Ocean Blue Cloud -->
+            <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-xl border-2 border-sky-200 flex flex-col justify-between hover:shadow-2xl transition duration-300 group relative">
+                <div class="absolute -top-3 right-6 px-3 py-1 bg-sky-500 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-md">
+                    ☁️ Cloud Slime
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold tracking-wide uppercase">
+                            Blue • Cloud Slime
+                        </span>
+                        <span class="font-display font-bold text-slate-500 text-sm">8 oz</span>
+                    </div>
+                    <div class="w-full h-56 rounded-2xl bg-sky-50 flex items-center justify-center relative overflow-hidden mb-6 border border-sky-100 shadow-inner">
+                        <div class="slime-jar">
+                            <div class="jar-lid"></div>
+                            <div class="jar-glare"></div>
+                            <div class="jar-fill" style="background-color: #38BDF8;"></div>
+                        </div>
+                        <button onclick="openModal('Ocean Blue Cloud', 'Cool ocean-blue Cloud Slime with soft instant snow for mesmerizing drizzles and velvety squishes. 100% unscented.', '5.00')" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md text-sky-800 font-bold text-xs shadow-md hover:bg-white transition flex items-center gap-1.5 cursor-pointer border border-sky-200">
+                            <i class="fa-solid fa-eye"></i> Quick View
+                        </button>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900">Ocean Blue Cloud</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fluffy • Snowy • Drizzly</p>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">Cool ocean-blue Cloud Slime with soft instant snow for mesmerizing drizzles and velvety squishes. 100% unscented.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="font-display font-extrabold text-2xl text-sky-600">$5.00</span>
+                    <button onclick="openModal('Ocean Blue Cloud', 'Cool ocean-blue Cloud Slime with soft instant snow for mesmerizing drizzles and velvety squishes. 100% unscented.', '5.00')" class="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold text-xs transition cursor-pointer">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6. Cosmic Purple Cloud -->
+            <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-xl border-2 border-purple-200 flex flex-col justify-between hover:shadow-2xl transition duration-300 group relative">
+                <div class="absolute -top-3 right-6 px-3 py-1 bg-purple-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-md">
+                    ☁️ Cloud Slime
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold tracking-wide uppercase">
+                            Purple • Cloud Slime
+                        </span>
+                        <span class="font-display font-bold text-slate-500 text-sm">8 oz</span>
+                    </div>
+                    <div class="w-full h-56 rounded-2xl bg-purple-50 flex items-center justify-center relative overflow-hidden mb-6 border border-purple-100 shadow-inner">
+                        <img src="purple.jpg" alt="Cosmic Purple Cloud" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="slime-jar hidden">
+                            <div class="jar-lid"></div>
+                            <div class="jar-glare"></div>
+                            <div class="jar-fill" style="background-color: #C084FC;"></div>
+                        </div>
+                        <button onclick="openModal('Cosmic Purple Cloud', 'Deep cosmic-purple Cloud Slime packed with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md text-purple-800 font-bold text-xs shadow-md hover:bg-white transition flex items-center gap-1.5 cursor-pointer border border-purple-200">
+                            <i class="fa-solid fa-eye"></i> Quick View
+                        </button>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900">Cosmic Purple Cloud</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fluffy • Snowy • Drizzly</p>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">Deep cosmic-purple Cloud Slime packed with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="font-display font-extrabold text-2xl text-purple-600">$5.00</span>
+                    <button onclick="openModal('Cosmic Purple Cloud', 'Deep cosmic-purple Cloud Slime packed with instant snow for fluffy snowy drizzles and velvety squishes. 100% unscented.', '5.00')" class="px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-xs transition cursor-pointer">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
         </div>
-    </section>
-
-    <!-- Slime Care FAQ Accordion Section -->
-    <section id="faq" class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <span class="text-xs font-bold uppercase tracking-widest text-purple-600">Helpful Tips</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-aura-dark mt-1">Slime Care &amp; Safety FAQ</h2>
-            <p class="text-slate-600 mt-2 text-sm sm:text-base">Keep your Aura Slimes bouncy and fresh for months.</p>
-        </div>
-
-        <div class="space-y-4" id="faq-container">
-            <!-- FAQ Item 1 -->
-            <div class="faq-item bg-white rounded-3xl border border-purple-100 overflow-hidden shadow-sm">
-                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-lg text-aura-dark hover:text-purple-700 transition">
-                    <span>🧊 What if my slime feels stiff or rips easily?</span>
-                    <i class="fa-solid fa-chevron-down text-purple-500 transition-transform duration-300"></i>
-                </button>
-                <div class="faq-content hidden px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-purple-50 pt-4">
-                    Cold rooms can make slime temporarily firm. First, warm the closed jar in your hands for 10–15 minutes. If it still needs extra stretch, knead in a pea-sized drop of unscented hand lotion or a few drops of warm water.
-                </div>
-            </div>
-
-            <!-- FAQ Item 2 -->
-            <div class="faq-item bg-white rounded-3xl border border-purple-100 overflow-hidden shadow-sm">
-                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-lg text-aura-dark hover:text-purple-700 transition">
-                    <span>✨ How should I store my slime &amp; keep it clean?</span>
-                    <i class="fa-solid fa-chevron-down text-purple-500 transition-transform duration-300"></i>
-                </button>
-                <div class="faq-content hidden px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-purple-50 pt-4">
-                    Always wash and dry your hands before playing, and play on a clean, smooth surface. When finished, return the slime to its airtight 8 oz jar immediately so it stays soft and never dries out.
-                </div>
-            </div>
-
-            <!-- FAQ Item 3 -->
-            <div class="faq-item bg-white rounded-3xl border border-purple-100 overflow-hidden shadow-sm">
-                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-lg text-aura-dark hover:text-purple-700 transition">
-                    <span>⚠️ Are Aura Slimes safe for kids &amp; allergies?</span>
-                    <i class="fa-solid fa-chevron-down text-purple-500 transition-transform duration-300"></i>
-                </button>
-                <div class="faq-content hidden px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-purple-50 pt-4">
-                    Aura Slimes are recommended for ages <strong>6 and up</strong>. All of our slimes are <strong>100% unscented</strong> (no fragrance oils!) and <strong>NOT edible</strong>. Our slimes are made with <strong>Elmer's School Glue</strong>, <strong>Elmer's Magical Liquid</strong>, <strong>HerbekLab food coloring</strong>, and <strong>instant snow mix</strong> (Yellow Cloud Slime only).
-                </div>
-            </div>
-        </div>
-    </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-purple-100 pt-14 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-100">
-                <div class="md:col-span-2 space-y-3">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-500 to-pink-400 flex items-center justify-center text-white">
-                            <i class="fa-solid fa-sparkles text-sm"></i>
-                        </div>
-                        <span class="font-display font-bold text-xl text-aura-dark">Aura Slimes</span>
-                    </div>
-                    <p class="text-slate-500 text-sm max-w-sm">
-                        Unscented sensory fun in every 8 oz jar! Explore our stretchy Normal Slimes and fluffy Yellow Cloud Slime.
-                    </p>
+    <footer class="bg-white/80 backdrop-blur-xl text-slate-700 mt-16 py-12 border-t border-purple-100 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-sparkles"></i>
                 </div>
-
                 <div>
-                    <h4 class="font-display font-bold text-aura-dark mb-3">Rainbow Lineup</h4>
-                    <ul class="space-y-2 text-sm text-slate-500">
-                        <li><a href="#shop" onclick="setColorFilter('Red')" class="hover:text-purple-600">Ruby Red &amp; Sunset Orange ($4)</a></li>
-                        <li><a href="#shop" onclick="setColorFilter('Yellow')" class="hover:text-purple-600">Sunshine Yellow Cloud ($5)</a></li>
-                        <li><a href="#shop" onclick="setColorFilter('Green')" class="hover:text-purple-600">Green, Blue &amp; Purple ($4)</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-display font-bold text-aura-dark mb-3">Explore</h4>
-                    <ul class="space-y-2 text-sm text-slate-500">
-                        <li><a href="#texture-guide" class="hover:text-purple-600">Normal vs. Cloud Guide</a></li>
-                        <li><a href="#about" class="hover:text-purple-600">Our Story</a></li>
-                        <li><a href="#faq" class="hover:text-purple-600">Safety Information</a></li>
-                    </ul>
+                    <span class="font-display font-bold text-lg text-slate-900">Aura Slimes</span>
+                    <span class="block text-xs text-slate-500">Handcrafted Small Batch Slimes • 100% Unscented</span>
                 </div>
             </div>
-            <div class="pt-6 text-center text-xs text-slate-400">
-                © 2026 Aura Slimes ✨
-            </div>
+            <p class="text-xs text-slate-500">
+                &copy; 2026 Aura Slimes. All rights reserved. Ages 6+ (Not edible).
+            </p>
         </div>
     </footer>
 
-    <!-- Quick-View Product Modal -->
-    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-purple-100 animate-[fadeIn_0.2s_ease-out]">
-            <div id="modal-body" class="p-6 sm:p-8 relative">
-                <!-- Populated dynamically via JS -->
+    <!-- View Details Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white border border-purple-100 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative transform transition-all text-center">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-purple-50 text-purple-900 hover:bg-purple-100 flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="w-28 h-32 slime-jar mx-auto my-4 scale-125 shadow-xl">
+                <div class="jar-lid"></div>
+                <div class="jar-glare"></div>
+                <div id="modal-fill" class="jar-fill" style="background-color: #F43F5E;"></div>
+            </div>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl text-slate-900 mb-2"></h3>
+            <p id="modal-desc" class="text-slate-600 text-sm leading-relaxed mb-6"></p>
+            <div class="flex items-center justify-between pt-4 border-t border-purple-100">
+                <span id="modal-price" class="font-display font-extrabold text-2xl text-purple-600"></span>
+                <span class="px-4 py-2 rounded-xl bg-purple-50 text-purple-700 font-bold text-sm">8 oz Airtight Jar</span>
             </div>
         </div>
     </div>
 
+    <!-- JavaScript Modal Logic -->
     <script>
-        // --- PRODUCT DATA (5 NORMAL SLIMES @ $4, YELLOW CLOUD SLIME @ $5) ---
-        const products = [
-            {
-                id: 1,
-                name: "Ruby Red Classic",
-                color: "Red",
-                texture: "Normal Slime",
-                price: 4.00,
-                size: "8 oz",
-                badge: "Red • Normal",
-                gradient: "linear-gradient(180deg, #FDA4AF 0%, #F43F5E 50%, #BE123C 100%)",
-                effectClass: "",
-                feelTag: "Stretchy • Smooth • Clicky",
-                description: "Vibrant ruby-red Classic Normal Slime with a smooth finish, snappy bubble pops, and super stretch. 100% unscented for pure sensory play!",
-                ratings: { stretch: 5, pops: 5, fluffiness: 2 }
-            },
-            {
-                id: 2,
-                name: "Sunset Orange Classic",
-                color: "Orange",
-                texture: "Normal Slime",
-                price: 4.00,
-                size: "8 oz",
-                badge: "Orange • Normal",
-                gradient: "linear-gradient(180deg, #FDBA74 0%, #FB923C 50%, #C2410C 100%)",
-                effectClass: "",
-                feelTag: "Stretchy • Bouncy • Pokey",
-                description: "Bright sunset-orange Classic Normal Slime that stretches wide, clicks loudly when poked, and feels super smooth. Completely unscented!",
-                ratings: { stretch: 5, pops: 5, fluffiness: 2 }
-            },
-            {
-                id: 3,
-                name: "Sunshine Cloud",
-                color: "Yellow",
-                texture: "Cloud Slime",
-                price: 5.00,
-                size: "8 oz",
-                badge: "Yellow • Special Cloud!",
-                gradient: "linear-gradient(180deg, #FEF08A 0%, #FACC15 55%, #EAB308 100%)",
-                effectClass: "bingsu-dots",
-                feelTag: "Fluffy • Snowy • Drizzly",
-                description: "Our one-and-only Cloud Slime! Packed with soft instant snow for hypnotic snowy drizzles, velvety squishes, and zero stickiness. Completely unscented!",
-                ratings: { stretch: 4, pops: 3, fluffiness: 5 }
-            },
-            {
-                id: 4,
-                name: "Emerald Green Classic",
-                color: "Green",
-                texture: "Normal Slime",
-                price: 4.00,
-                size: "8 oz",
-                badge: "Green • Normal",
-                gradient: "linear-gradient(180deg, #86EFAC 0%, #22C55E 50%, #15803D 100%)",
-                effectClass: "",
-                feelTag: "Stretchy • Smooth • Pop-Ready",
-                description: "Rich emerald-green Classic Normal Slime with a thick, bouncy hold and crisp ASMR bubble pops. 100% unscented!",
-                ratings: { stretch: 5, pops: 5, fluffiness: 2 }
-            },
-            {
-                id: 5,
-                name: "Ocean Blue Classic",
-                color: "Blue",
-                texture: "Normal Slime",
-                price: 4.00,
-                size: "8 oz",
-                badge: "Blue • Normal",
-                gradient: "linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 50%, #0369A1 100%)",
-                effectClass: "",
-                feelTag: "Stretchy • Smooth • Clicky",
-                description: "Cool ocean-blue Classic Normal Slime that swirls into smooth ribbons and makes loud, satisfying clicks. 100% unscented!",
-                ratings: { stretch: 5, pops: 5, fluffiness: 2 }
-            },
-            {
-                id: 6,
-                name: "Cosmic Purple Classic",
-                color: "Purple",
-                texture: "Normal Slime",
-                price: 4.00,
-                size: "8 oz",
-                badge: "Purple • Normal",
-                gradient: "linear-gradient(180deg, #D8B4FE 0%, #A855F7 50%, #6B21A8 100%)",
-                effectClass: "",
-                feelTag: "Stretchy • Thick • Bouncy",
-                description: "Deep cosmic-purple Classic Normal Slime with a super-smooth finish and amazing stretch-and-fold bubble pops. 100% unscented!",
-                ratings: { stretch: 5, pops: 5, fluffiness: 2 }
-            }
-        ];
+        function openModal(title, desc, price) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal-price').innerText = '$' + price;
+            
+            // Set jar color based on title
+            const fill = document.getElementById('modal-fill');
+            if (title.includes('Ruby Red')) fill.style.backgroundColor = '#F43F5E';
+            else if (title.includes('Sunset Orange')) fill.style.backgroundColor = '#FB923C';
+            else if (title.includes('Sunshine Yellow')) fill.style.backgroundColor = '#FACC15';
+            else if (title.includes('Emerald Green')) fill.style.backgroundColor = '#34D399';
+            else if (title.includes('Ocean Blue')) fill.style.backgroundColor = '#38BDF8';
+            else if (title.includes('Cosmic Purple')) fill.style.backgroundColor = '#C084FC';
 
-        // --- TEXTURE COMPARISON GUIDE DATA ---
-        const textureGuideData = [
-            {
-                id: "Normal Slime",
-                icon: "💧",
-                title: "Classic Normal Slime ($4.00)",
-                tagline: "Available in Ruby Red, Sunset Orange, Emerald Green, Ocean Blue & Cosmic Purple.",
-                description: "Our signature school-glue formula! Classic Normal Slime is thick, smooth, and ultra-stretchy with a bouncy hold that feels great to pull and swirl.",
-                bestFor: "Smooth swirls, wide stretches, and classic bouncy slime play.",
-                tip: "Wash and dry your hands before playing so your slime stays fresh and clean!",
-                stats: { Stretchiness: 100, "Bubble Pops": 100, Fluffiness: 35 }
-            },
-            {
-                id: "Cloud Slime",
-                icon: "☁️",
-                title: "Sunshine Cloud Slime ($5.00)",
-                tagline: "Available exclusively in bright Sunshine Yellow!",
-                description: "Made by blending our classic base with fluffy instant snow powder! Yellow Cloud Slime expands as you fluff it and falls in slow, hypnotic snowy drizzles with zero stickiness.",
-                bestFor: "Satisfying snowy drizzles, velvety squishes, and mess-free play.",
-                tip: "Fluff and stretch it slowly a few times before pulling it apart for the best waterfall drizzle!",
-                stats: { Stretchiness: 85, "Bubble Pops": 55, Fluffiness: 100 }
-            }
-        ];
-
-        // --- APPLICATION STATE ---
-        let currentColorFilter = "All";
-        let activeGuideId = "Normal Slime";
-
-        // --- INITIALIZATION ---
-        document.addEventListener("DOMContentLoaded", () => {
-            renderProducts(products);
-            renderTextureGuide();
-        });
-
-        // --- PRODUCT RENDERING & FILTERING ---
-        function renderProducts(items) {
-            const grid = document.getElementById("product-grid");
-            const noResults = document.getElementById("no-results");
-
-            if (!items || items.length === 0) {
-                grid.innerHTML = "";
-                noResults.classList.remove("hidden");
-                return;
-            }
-
-            noResults.classList.add("hidden");
-            grid.innerHTML = items.map(product => `
-                <div class="product-card bg-white rounded-3xl p-5 border border-purple-100 shadow-sm hover:shadow-xl hover:shadow-purple-900/5 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold ${product.texture === 'Cloud Slime' ? 'bg-amber-100 text-amber-800' : 'bg-purple-50 text-purple-700'}">
-                                ${product.badge}
-                            </span>
-                            <span class="text-xs font-semibold text-slate-400">${product.size}</span>
-                        </div>
-
-                        <!-- Jar Preview (Click for Quick View) -->
-                        <div onclick="openQuickView(${product.id})" class="cursor-pointer py-5 rounded-2xl bg-gradient-to-b from-purple-50/50 to-pink-50/40 flex flex-col items-center justify-center relative group">
-                            <div class="slime-jar">
-                                <div class="slime-lid"></div>
-                                <div class="slime-glare"></div>
-                                <div class="slime-fill ${product.effectClass}" style="background: ${product.gradient};"></div>
-                            </div>
-                            <span class="mt-3 text-xs font-semibold text-purple-600 opacity-80 group-hover:opacity-100 flex items-center gap-1">
-                                <i class="fa-regular fa-eye"></i> Quick View
-                            </span>
-                        </div>
-
-                        <div class="mt-4">
-                            <h3 class="font-display font-bold text-lg text-aura-dark">${product.name}</h3>
-                            <p class="text-xs font-semibold text-slate-500 mt-0.5">${product.feelTag}</p>
-                            <p class="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">${product.description}</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <span class="font-display font-bold text-xl text-aura-dark">$${product.price.toFixed(2)}</span>
-                        <button onclick="openQuickView(${product.id})" class="px-4 py-2.5 rounded-2xl bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-bold transition flex items-center gap-1.5">
-                            <i class="fa-regular fa-eye"></i>
-                            <span>View Details</span>
-                        </button>
-                    </div>
-                </div>
-            `).join("");
+            document.getElementById('detail-modal').classList.remove('hidden');
         }
 
-        function setColorFilter(color) {
-            currentColorFilter = color;
-            document.querySelectorAll(".color-pill").forEach(btn => {
-                if (btn.dataset.color === color) {
-                    btn.classList.add("bg-purple-600", "text-white", "shadow-md", "font-bold");
-                    btn.classList.remove("bg-white", "text-slate-700", "border", "border-purple-100", "font-semibold");
-                } else {
-                    btn.classList.remove("bg-purple-600", "text-white", "shadow-md", "font-bold");
-                    btn.classList.add("bg-white", "text-slate-700", "border", "border-purple-100", "font-semibold");
-                }
-            });
-            filterProducts();
-        }
-
-        function filterProducts() {
-            const searchQuery = document.getElementById("search-input").value.toLowerCase().trim();
-            const textureQuery = document.getElementById("texture-filter").value;
-
-            const filtered = products.filter(p => {
-                const matchesColor = currentColorFilter === "All" || p.color === currentColorFilter;
-                const matchesTexture = textureQuery === "All" || p.texture === textureQuery;
-                const matchesSearch = !searchQuery ||
-                    p.name.toLowerCase().includes(searchQuery) ||
-                    p.color.toLowerCase().includes(searchQuery) ||
-                    p.texture.toLowerCase().includes(searchQuery) ||
-                    p.feelTag.toLowerCase().includes(searchQuery);
-
-                return matchesColor && matchesTexture && matchesSearch;
-            });
-
-            renderProducts(filtered);
-        }
-
-        function resetFilters() {
-            document.getElementById("search-input").value = "";
-            document.getElementById("texture-filter").value = "All";
-            setColorFilter("All");
-        }
-
-        // --- TEXTURE GUIDE TABS ---
-        function renderTextureGuide() {
-            const tabsContainer = document.getElementById("guide-tabs");
-            const displayContainer = document.getElementById("guide-display");
-
-            tabsContainer.innerHTML = textureGuideData.map(item => {
-                const isActive = item.id === activeGuideId;
-                return `
-                    <button onclick="selectTextureGuide('${item.id}')" class="p-4 rounded-2xl border text-left transition-all flex items-center gap-3 ${isActive ? 'bg-purple-600 text-white border-purple-600 shadow-lg' : 'bg-white text-aura-dark border-purple-100 hover:border-purple-300'}">
-                        <span class="text-2xl">${item.icon}</span>
-                        <div>
-                            <div class="font-display font-bold text-base">${item.title}</div>
-                            <div class="text-xs ${isActive ? 'text-purple-100' : 'text-slate-500'}">Tap to inspect feel</div>
-                        </div>
-                    </button>
-                `;
-            }).join("");
-
-            const activeItem = textureGuideData.find(t => t.id === activeGuideId) || textureGuideData[0];
-            const statBars = Object.entries(activeItem.stats).map(([label, val]) => `
-                <div>
-                    <div class="flex justify-between text-xs font-bold mb-1">
-                        <span class="text-slate-700">${label}</span>
-                        <span class="text-purple-600">${val}%</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-purple-50 rounded-full overflow-hidden">
-                        <div class="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-500" style="width: ${val}%"></div>
-                    </div>
-                </div>
-            `).join("");
-
-            displayContainer.innerHTML = `
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">
-                            <span>${activeItem.icon}</span>
-                            <span>100% Unscented Texture Profile</span>
-                        </div>
-                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-aura-dark">${activeItem.title}</h3>
-                        <p class="text-sm font-semibold text-pink-600">${activeItem.tagline}</p>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${activeItem.description}</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                            <div class="p-3.5 rounded-2xl bg-purple-50/60 border border-purple-100">
-                                <div class="text-xs font-bold text-purple-800 uppercase">Best For</div>
-                                <div class="text-xs text-slate-600 mt-1">${activeItem.bestFor}</div>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-teal-50/60 border border-teal-100">
-                                <div class="text-xs font-bold text-teal-800 uppercase">Pro Play Tip</div>
-                                <div class="text-xs text-slate-600 mt-1">${activeItem.tip}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5 bg-aura-cream p-6 rounded-3xl border border-purple-100 space-y-4">
-                        <h4 class="font-display font-bold text-base text-aura-dark">Texture Feel Breakdown</h4>
-                        ${statBars}
-                    </div>
-                </div>
-            `;
-        }
-
-        function selectTextureGuide(id) {
-            activeGuideId = id;
-            renderTextureGuide();
-        }
-
-        // --- QUICK VIEW MODAL ---
-        function openQuickView(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            const modal = document.getElementById("quick-view-modal");
-            const body = document.getElementById("modal-body");
-
-            body.innerHTML = `
-                <button onclick="closeQuickView()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-purple-100 text-slate-600 flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                    <div class="sm:col-span-5 py-8 rounded-3xl holo-bg flex flex-col items-center justify-center">
-                        <div class="slime-jar scale-110">
-                            <div class="slime-lid"></div>
-                            <div class="slime-glare"></div>
-                            <div class="slime-fill ${product.effectClass}" style="background: ${product.gradient};"></div>
-                        </div>
-                        <span class="mt-5 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-purple-800">${product.size}</span>
-                    </div>
-                    <div class="sm:col-span-7 space-y-4">
-                        <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">${product.badge}</span>
-                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-aura-dark">${product.name}</h3>
-                        <div class="text-2xl font-display font-bold text-purple-600">$${product.price.toFixed(2)}</div>
-                        <p class="text-sm text-slate-600 leading-relaxed">${product.description}</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
-                            <span class="px-3 py-1 rounded-full bg-slate-100">🚫 100% Unscented</span>
-                            <span class="px-3 py-1 rounded-full bg-slate-100">✨ ${product.texture}</span>
-                            <span class="px-3 py-1 rounded-full bg-slate-100">🫙 ${product.size} Jar</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeQuickView() {
-            const modal = document.getElementById("quick-view-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        // Close modal on backdrop click
-        document.getElementById("quick-view-modal").addEventListener("click", (e) => {
-            if (e.target.id === "quick-view-modal") closeQuickView();
-        });
-
-        // --- UI HELPERS (MOBILE MENU, FAQ) ---
-        function toggleMobileMenu() {
-            const menu = document.getElementById("mobile-menu");
-            const icon = document.getElementById("mobile-menu-icon");
-            menu.classList.toggle("hidden");
-            icon.classList.toggle("fa-bars");
-            icon.classList.toggle("fa-xmark");
-        }
-
-        function toggleFaq(button) {
-            const content = button.nextElementSibling;
-            const icon = button.querySelector("i");
-            content.classList.toggle("hidden");
-            icon.classList.toggle("rotate-180");
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
         }
     </script>
 </body>
